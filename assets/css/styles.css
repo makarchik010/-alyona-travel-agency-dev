@@ -512,3 +512,21 @@ body{font-size:16px}
   .tour-search__intro h2 { font-size:30px !important; }
   .hero h1 { font-size:38px; }
 }
+
+
+/* Form submission states and honeypot */
+.request-form button[disabled] {
+  opacity: .65;
+  cursor: wait;
+}
+.form-status {
+  min-height: 1.4em;
+}
+.form-trap {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
