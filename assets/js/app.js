@@ -7,7 +7,7 @@
   const number = document.getElementById("destination-number");
   const formStatus = document.getElementById("form-status");
 
-  // API endpoint is intentionally blank until the correct VisaVi/Alyona backend URL is supplied.
+  // ALYONA TRAVEL API: intentionally disabled. Add the dedicated Alyona Travel deployment URL here only after it is confirmed.
   const API_URL = "";
 
   function selectDestination(key) {
