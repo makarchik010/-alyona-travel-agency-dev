@@ -107,9 +107,11 @@
           <label>Как к вам обращаться<input name="name" type="text" placeholder="Ваше имя" required minlength="2"></label>
           <label>Как с вами связаться<input name="contact" type="text" placeholder="Телефон или Telegram" required></label>
           <div class="form-row"><label>Куда хотите?<select name="destination"><option value="">Пока не решил(а)</option><option>Турция</option><option>ОАЭ</option><option>Мальдивы</option><option>Таиланд</option><option>Вьетнам</option><option>Египет</option><option>Шри-Ланка</option><option>Несколько стран</option><option>Другое направление</option></select></label><label>Когда?<input name="dates" type="text" placeholder="Например, июль"></label></div>
-          <label>Что важно учесть?<textarea name="comment" rows="3" placeholder="Состав путешественников, бюджет, пожелания..."></textarea></label>
+          <label>Примерный бюджет<input name="budget" type="text" inputmode="text" placeholder="Например, до 200 000 ₽ на двоих"></label>
+          <label>Что важно учесть?<textarea name="comment" rows="3" placeholder="Состав путешественников, пожелания и другие детали..."></textarea></label>
+          <label class="form-trap" aria-hidden="true">Не заполняйте это поле<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
           <button class="button button--dark button--full" type="submit">Отправить запрос <span>↗︎</span></button>
-          <small class="form-disclaimer">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Подключение отправки формы будет настроено перед публикацией</small>
+          <small class="form-disclaimer">Отправляя заявку, вы передаёте контактные данные организатору путешествий для ответа на ваш запрос. Перед публикацией необходимо добавить ссылку на утверждённую политику обработки персональных данных.</small>
           <p class="form-status" id="form-status" role="status"></p>
         </form>
       </div>
