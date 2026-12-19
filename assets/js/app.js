@@ -8,7 +8,7 @@
   const formStatus = document.getElementById("form-status");
 
   // ALYONA TRAVEL API: intentionally disabled. Add the dedicated Alyona Travel deployment URL here only after it is confirmed.
-  const API_URL = "https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbyUSOabB9cRnVxjdRiMkwZ59CHaOFeJoRvLJRRwoEcJtYLINZtwbtE_6517mq0spJA_rA/exec";
 
   function selectDestination(key) {
     const item = data[key];
