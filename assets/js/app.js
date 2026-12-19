@@ -8,7 +8,7 @@
   const formStatus = document.getElementById("form-status");
 
   // Public Google Apps Script Web App endpoint.
-  const API_URL = "https://script.google.com/macros/s/AKfycbxCuHzWXkJIT1Mu2aj5ZqkKsAVBmEhJ9kXAn7LwrsGLAPsGBAmC4A0ZX_V9377rzIoU/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec";
 
   function selectDestination(key) {
     const item = data[key];
