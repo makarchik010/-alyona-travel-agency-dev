@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="Алёна Зяблицкая — организатор путешествий. Пакетные и комбинированные туры с индивидуальным подбором.">
+  <title>Алёна Зяблицкая — путешествия, продуманные с душой</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <a class="brand" href="#top" aria-label="Алёна Зяблицкая — на главную">
+      <span class="brand__mark">AZ</span>
+      <span class="brand__text"><strong>АЛЁНА ЗЯБЛИЦКАЯ</strong><small>ОРГАНИЗАТОР ПУТЕШЕСТВИЙ</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" aria-label="Главная навигация">
+      <a href="#directions">Направления</a><a href="#about">Обо мне</a><a href="#selection">Подбор тура</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="header-cta" href="#selection">Обсудить поездку <span>↗︎</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__copy">
+        
+        <h1>Мир ближе,<br><em>чем кажется</em></h1>
+        <p class="hero__lead">Подберу тур или составлю маршрут с учётом ваших пожеланий, дат и бюджета</p>
+        <div class="hero__actions"><a class="button button--dark" href="#selection">Обсудить поездку <span>↗︎</span></a></div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1300&q=85" alt="Побережье итальянской Ривьеры" fetchpriority="high"><div class="hero-photo__shade"></div></div>
+      </div>
+    </section>
+
+    <section class="intro section-pad" id="about">
+      <div class="section-kicker">ОБ АЛЁНЕ</div>
+      <div class="intro__content"><h2>Алёна Зяблицкая<br><em>организатор путешествий</em></h2><div><p>Здесь появится личная история Алёны, её опыт, подход к работе и направления, с которыми она работает</p><p>Этот раздел дополним после того, как согласуем факты и текст с Алёной</p><a class="under-link" href="#selection">Обсудить путешествие <span>↗︎</span></a></div></div>
+    </section>
+
+    <section class="directions section-pad" id="directions">
+      <div class="section-heading"><div><div class="section-kicker">ГЕОГРАФИЯ ВПЕЧАТЛЕНИЙ</div><h2>Куда отправимся <em>дальше?</em></h2></div><p>Выберите точку на карте —<br>и начнём планировать</p></div>
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-topline"><span>Выберите направление на карте</span></div>
+          <svg class="world-map" viewBox="0 0 900 470" role="img" aria-label="Схематичная карта мира с направлениями путешествий">
+            <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.35" fill="#c8c4b9"/></pattern></defs>
+            <g fill="url(#dots)" stroke="#d3cfc4" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M74 100 L105 65 158 49 206 62 235 88 222 119 248 143 230 170 208 185 195 223 169 249 152 222 130 210 119 179 91 164 79 132Z"/>
+              <path d="M210 251 L238 269 250 305 239 342 225 390 204 425 190 390 193 351 177 322 187 285Z"/>
+              <path d="M365 96 L395 75 433 81 452 102 438 124 408 130 389 117Z"/>
+              <path d="M408 145 L447 129 488 144 510 176 497 221 477 266 449 300 425 269 413 228 391 190Z"/>
+              <path d="M445 82 L481 53 542 45 586 61 628 51 690 75 736 103 782 113 816 144 786 166 750 153 713 176 680 165 651 191 619 184 596 211 567 192 545 159 513 146 491 112Z"/>
+              <path d="M531 216 L560 201 595 214 612 243 600 277 575 297 550 275 535 248Z"/>
+              <path d="M691 277 L729 264 762 280 777 307 758 328 721 323 697 305Z"/>
+              <path d="M790 352 L812 344 831 358 822 375 799 374Z"/>
+              <path d="M350 76 L365 63 380 70 377 87 360 92Z"/>
+              <path d="M628 198 L646 191 658 204 649 217 634 214Z"/>
+            </g>
+            <g class="map-pins">
+              <g class="map-pin is-active" data-place="turkey" role="button" tabindex="0" aria-label="Турция"><circle cx="485" cy="163" r="8"/><circle class="pin-ring" cx="485" cy="163" r="15"/></g>
+              <g class="map-pin" data-place="uae" role="button" tabindex="0" aria-label="ОАЭ"><circle cx="526" cy="204" r="7"/><circle class="pin-ring" cx="526" cy="204" r="14"/></g>
+              <g class="map-pin" data-place="maldives" role="button" tabindex="0" aria-label="Мальдивы"><circle cx="553" cy="270" r="7"/><circle class="pin-ring" cx="553" cy="270" r="14"/></g>
+              <g class="map-pin" data-place="thailand" role="button" tabindex="0" aria-label="Таиланд"><circle cx="594" cy="233" r="7"/><circle class="pin-ring" cx="594" cy="233" r="14"/></g>
+              <g class="map-pin" data-place="vietnam" role="button" tabindex="0" aria-label="Вьетнам"><circle cx="614" cy="225" r="7"/><circle class="pin-ring" cx="614" cy="225" r="14"/></g>
+              <g class="map-pin" data-place="egypt" role="button" tabindex="0" aria-label="Египет"><circle cx="479" cy="197" r="7"/><circle class="pin-ring" cx="479" cy="197" r="14"/></g>
+              <g class="map-pin" data-place="srilanka" role="button" tabindex="0" aria-label="Шри-Ланка"><circle cx="573" cy="264" r="7"/><circle class="pin-ring" cx="573" cy="264" r="14"/></g>
+            </g>
+          </svg>
+          <div class="map-legend"><span><i class="legend-dot"></i> ПОПУЛЯРНЫЕ НАПРАВЛЕНИЯ</span></div>
+        </div>
+        <aside class="destination-card" aria-live="polite">
+          <div class="destination-card__image"><img id="destination-image" src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80" alt="Пейзаж направления Турция"><span id="destination-number">01 / 07</span></div>
+          <div class="destination-card__body"><div class="section-kicker" id="destination-region">СРЕДИЗЕМНОМОРЬЕ</div><h3 id="destination-name">Турция</h3><p id="destination-description">Отдых у моря, атмосферные города и отели на любой формат поездки</p><button class="under-link destination-select" data-select-destination="turkey">Рассмотреть направление <span>↗︎</span></button></div>
+        </aside>
+      </div>
+      <div class="destination-chips" id="destination-chips"><button class="chip is-active" data-place="turkey">Турция</button><button class="chip" data-place="uae">ОАЭ</button><button class="chip" data-place="maldives">Мальдивы</button><button class="chip" data-place="thailand">Таиланд</button><button class="chip" data-place="vietnam">Вьетнам</button><button class="chip" data-place="egypt">Египет</button><button class="chip" data-place="srilanka">Шри-Ланка</button></div>
+    </section>
+
+
+    <section class="tour-search section-pad" id="tour-search">
+      <div class="tour-search__intro"><div class="section-kicker">ПОИСК ТУРОВ</div><h2>Пора найти своё <em>место у моря</em></h2><p>Подбор пакетных туров по направлению, датам и составу путешественников</p></div>
+      <div class="tour-search__widget"><div class="tour-search__top"><div><strong>ЗДЕСЬ БУДЕТ УСТАНОВЛЕН TOURVISOR</strong><small>Интерактивный поиск пакетных туров</small></div></div><div class="tour-search__placeholder">Место для виджета Tourvisor</div><div class="tour-search__hint">После получения персонального ID подключим рабочий модуль поиска</div></div>
+    </section>
+
+    <section class="offers section-pad">
+      <div class="section-heading"><div><div class="section-kicker">ИДЕИ ДЛЯ ОТДЫХА</div><h2>Форматы отдыха <em>для вас</em></h2></div><p>Два формата путешествий —<br>под разные планы и интересы</p></div>
+      <div class="offer-grid">
+        <article class="offer-card offer-card--large"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1300&q=85" alt="Средиземноморский пляж" loading="lazy"><div class="offer-overlay"></div><div class="offer-content"><h3>Пакетные<br>туры</h3><p>Море, солнце и отдых, в котором всё продумано</p><a href="#selection" class="light-link">Подобрать тур ↗︎</a></div></article>
+        <article class="offer-card"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85" alt="Горное озеро и пейзаж" loading="lazy"><div class="offer-overlay"></div><div class="offer-content"><h3>Комбинированные<br>путешествия</h3><p>Несколько стран, разные отели или круиз и пляж</p><a href="#selection" class="light-link">Создать маршрут ↗︎</a></div></article>
+      </div>
+    </section>
+
+    <section class="how section-pad">
+      <div class="section-kicker">КАК МЫ РАБОТАЕМ</div><div class="how-heading"><h2>Подбор тура<br><em>по шагам</em></h2><p>От первого обращения до подтверждённого путешествия</p></div>
+      <div class="steps"><article><span>01</span><div><h3>Знакомимся</h3><p>Обсуждаем даты, пожелания, состав путешественников и бюджет</p></div></article><article><span>02</span><div><h3>Подбираю варианты</h3><p>Сравниваю подходящие предложения и объясняю разницу</p></div></article><article><span>03</span><div><h3>Согласуем детали</h3><p>Выбираем лучший вариант и проверяем все важные условия</p></div></article><article><span>04</span><div><h3>Вы отправляетесь</h3><p>Остаётся подготовиться к поездке и ждать новых впечатлений</p></div></article></div>
+    </section>
+
+    <section class="selection section-pad" id="selection">
+      <div class="selection-photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Пейзаж для вдохновения" loading="lazy"><div class="selection-quote">«Самое время<br>запланировать<br><em>что-то прекрасное</em>»</div></div>
+      <div class="selection-form-wrap"><div class="section-kicker">ЗАЯВКА НА ПОДБОР</div><h2>Куда хочется <em>сбежать?</em></h2><p class="form-intro">Оставьте контакты и пару деталей — обсудим, каким может быть ваше путешествие</p>
+        <form class="request-form" id="request-form">
+          <label>Как к вам обращаться<input name="name" type="text" placeholder="Ваше имя" required minlength="2"></label>
+          <label>Как с вами связаться<input name="contact" type="text" placeholder="Телефон или Telegram" required></label>
+          <div class="form-row"><label>Куда хотите?<select name="destination"><option value="">Пока не решил(а)</option><option>Турция</option><option>ОАЭ</option><option>Мальдивы</option><option>Таиланд</option><option>Вьетнам</option><option>Египет</option><option>Шри-Ланка</option><option>Несколько стран</option><option>Другое направление</option></select></label><label>Когда?<input name="dates" type="text" placeholder="Например, июль"></label></div>
+          <label>Что важно учесть?<textarea name="comment" rows="3" placeholder="Состав путешественников, бюджет, пожелания..."></textarea></label>
+          <button class="button button--dark button--full" type="submit">Отправить запрос <span>↗︎</span></button>
+          <small class="form-disclaimer">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Подключение отправки формы будет настроено перед публикацией</small>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="closing section-pad" id="contacts"><div class="section-kicker">КОНТАКТЫ</div><h2>Большие путешествия<br>начинаются с <em>разговора</em></h2><p>Расскажите, куда давно хотелось попасть. Вместе найдём подходящий вариант</p><a class="button button--light" href="#selection">Обсудить путешествие <span>↗︎</span></a><div class="closing__meta"><span>АЛЁНА ЗЯБЛИЦКАЯ · ОРГАНИЗАТОР ПУТЕШЕСТВИЙ</span><span>БАРНАУЛ · ОНЛАЙН ПО ВСЕЙ РОССИИ</span></div></section>
+  </main>
+  <footer class="footer"><a class="brand brand--footer" href="#top"><span class="brand__mark">AZ</span><span class="brand__text"><strong>АЛЁНА ЗЯБЛИЦКАЯ</strong><small>ОРГАНИЗАТОР ПУТЕШЕСТВИЙ</small></span></a><span>© <span id="year"></span> Все права защищены</span><a href="#" class="footer-policy" aria-label="Политика конфиденциальности">Политика конфиденциальности</a></footer>
+  <a class="footer-credit" href="https://skovtech.ru/" target="_blank" rel="noopener noreferrer" aria-label="Сайт SKOV Technologies">ENGINEERED BY SKOV TECHNOLOGIES <span aria-hidden="true">↗︎</span></a>
+  <script src="assets/js/data.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>
