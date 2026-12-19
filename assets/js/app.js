@@ -7,8 +7,8 @@
   const number = document.getElementById("destination-number");
   const formStatus = document.getElementById("form-status");
 
-  // Public Google Apps Script Web App endpoint.
-  const API_URL = "https://script.google.com/macros/s/AKfycbyfm98Wbr_Mwar3n8924oXOSQ1ZwVMg2jB_Ik1d_kULMANbzj332Odu2D9R6w0b4ts/exec";
+  // API endpoint is intentionally blank until the correct VisaVi/Alyona backend URL is supplied.
+  const API_URL = "";
 
   function selectDestination(key) {
     const item = data[key];
@@ -103,6 +103,10 @@
     }
 
     try {
+      if (!API_URL) {
+        throw new Error("Интеграция заявок временно отключена: ожидается правильный адрес API.");
+      }
+
       const response = await fetch(API_URL, {
         method: "POST",
         headers: {
