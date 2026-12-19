@@ -7,6 +7,9 @@
   const number = document.getElementById("destination-number");
   const formStatus = document.getElementById("form-status");
 
+  // Public Google Apps Script Web App endpoint.
+  const API_URL = "https://script.google.com/macros/s/AKfycbxCuHzWXkJIT1Mu2aj5ZqkKsAVBmEhJ9kXAn7LwrsGLAPsGBAmC4A0ZX_V9377rzIoU/exec";
+
   function selectDestination(key) {
     const item = data[key];
     if (!item) return;
@@ -34,10 +37,16 @@
 
   document.querySelectorAll("[data-place]").forEach(el => {
     el.addEventListener("click", () => selectDestination(el.dataset.place));
-    el.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectDestination(el.dataset.place); } });
+    el.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectDestination(el.dataset.place);
+      }
+    });
   });
+
   document.querySelector("[data-select-destination]")?.addEventListener("click", () => {
-    document.getElementById("selection")?.scrollIntoView({behavior:"smooth"});
+    document.getElementById("selection")?.scrollIntoView({ behavior: "smooth" });
   });
 
   const menuButton = document.querySelector(".menu-toggle");
@@ -51,23 +60,85 @@
     menuButton?.setAttribute("aria-expanded", "false");
   }));
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 
-  // Form intentionally stays in demo mode until the owner's real contact/API endpoint is configured.
-  document.getElementById("request-form")?.addEventListener("submit", event => {
+  const form = document.getElementById("request-form");
+
+  form?.addEventListener("submit", async event => {
     event.preventDefault();
-    const form = event.currentTarget;
+
     if (!form.reportValidity()) return;
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton?.innerHTML;
     const values = Object.fromEntries(new FormData(form).entries());
-    const message = [
-      "Заявка с сайта Алёны Зяблицкой",
-      "Имя: " + values.name,
-      "Контакт: " + values.contact,
-      "Направление: " + (values.destination || "не указано"),
-      "Даты: " + (values.dates || "не указаны"),
-      "Комментарий: " + (values.comment || "нет")
-    ].join("\n");
-    if (formStatus) formStatus.textContent = "Макет формы работает. Перед публикацией подключим реальный канал получения заявок — сейчас данные никуда не отправляются.";
-    console.info("Demo form payload (not sent):", message);
+
+    // Honeypot: silently ignore automated submissions.
+    if (values.website) {
+      form.reset();
+      if (formStatus) formStatus.textContent = "Спасибо! Ваш запрос отправлен.";
+      return;
+    }
+
+    const payload = {
+      name: String(values.name || "").trim(),
+      contact: String(values.contact || "").trim(),
+      destination: String(values.destination || "").trim(),
+      dates: String(values.dates || "").trim(),
+      budget: String(values.budget || "").trim(),
+      comment: String(values.comment || "").trim(),
+      source: "Основной сайт Алёны Зяблицкой",
+      website: ""
+    };
+
+    if (formStatus) {
+      formStatus.textContent = "Отправляем заявку…";
+      formStatus.setAttribute("aria-busy", "true");
+    }
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-disabled", "true");
+      submitButton.textContent = "Отправляем…";
+    }
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+
+      if (!response.ok) {
+        throw new Error("Сервер вернул HTTP " + response.status);
+      }
+
+      const result = await response.json();
+
+      if (!result || result.success !== true) {
+        throw new Error(result?.data?.message || "Не удалось отправить заявку.");
+      }
+
+      form.reset();
+      if (formStatus) {
+        formStatus.textContent = "Спасибо! Заявка отправлена. Алёна свяжется с вами по указанному контакту.";
+      }
+
+    } catch (error) {
+      console.error("Alyona Travel form error:", error);
+      if (formStatus) {
+        formStatus.textContent = "Не удалось подтвердить отправку. Попробуйте ещё раз позже или свяжитесь с Алёной другим способом.";
+      }
+    } finally {
+      if (formStatus) formStatus.removeAttribute("aria-busy");
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-disabled");
+        submitButton.innerHTML = originalButtonText;
+      }
+    }
   });
 })();
